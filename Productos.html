@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dulce Noviembre</title>
+<meta name="claude:search" content="Carrusel de producto para una pastelería con tres pasteles. A la izquierda cambia el color de fondo y la imagen se desliza; a la derecha se desliza el texto con nombre, precio, descripción, porciones y botón de compra. Estilo landing de e-commerce limpio, parecido a un product slider de helados.">
+<style>
+  :root {
+    --page: #f1ece6;
+    --card: #ffffff;
+    --ink: #17120f;
+    --soft: #6f6560;
+    --bg: #fbe7c6;
+    --accent: #d9822b;
+    --ease: cubic-bezier(.7, 0, .2, 1);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #141110; } }
+  :root[data-theme="dark"] { --page: #141110; }
+  html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100%; display: grid; place-items: center;
+    background: var(--page); color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  }
+  .shell {
+    width: min(1040px, 94vw); margin: 24px 0;
+    background: var(--card); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 60px -30px #0006;
+  }
+
+  /* Encabezado */
+  header {
+    display: flex; align-items: center; gap: 28px;
+    padding: 14px 24px; background: color-mix(in srgb, var(--bg) 40%, #fff);
+    transition: background .8s var(--ease);
+  }
+  .logo { font-weight: 900; letter-spacing: .02em; color: var(--accent); font-size: 18px; transition: color .8s var(--ease); }
+  nav { display: flex; gap: 22px; margin-left: auto; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  nav a { color: var(--ink); text-decoration: none; }
+  .cart {
+    border: 0; border-radius: 999px; padding: 9px 18px; color: #fff; background: var(--accent);
+    font: 700 11px/1 inherit; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+    transition: background .8s var(--ease);
+  }
+
+  /* Escenario */
+  .stage { display: grid; grid-template-columns: 1fr 1fr; height: min(560px, 62vw); min-height: 460px; }
+  .left, .right { position: relative; overflow: hidden; }
+  .left { background: var(--bg); transition: background .8s var(--ease); }
+
+  .slide { position: absolute; inset: 0; transition: transform .9s var(--ease); will-change: transform; }
+  .slide.snap { transition: none; }
+  .left .slide { display: grid; place-items: center; padding: 70px 24px 24px; }
+  .left img { width: 92%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 28px 22px #0003); }
+  .right .slide { padding: 56px 48px 90px; display: flex; flex-direction: column; justify-content: center; transition-duration: 1s; }
+
+  .ctrl {
+    position: absolute; top: 22px; z-index: 3; background: none; border: 0; cursor: pointer;
+    font: 700 12px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+    padding: 6px 2px;
+  }
+  .ctrl.prev { left: 24px; } .ctrl.next { right: 24px; }
+  .ctrl:hover { color: var(--accent); }
+  .ctrl:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .rating { font-size: 11px; color: var(--soft); margin-bottom: 14px; }
+  .rating b { color: var(--accent); letter-spacing: 2px; }
+  h1 { margin: 0 0 10px; font-size: clamp(28px, 4.2vw, 46px); line-height: 1; letter-spacing: -.03em; font-weight: 800; }
+  .price { font-size: 14px; font-weight: 700; margin-bottom: 18px; }
+  .desc { font-size: 13px; line-height: 1.6; color: var(--soft); max-width: 40ch; margin: 0 0 26px; }
+  .label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-bottom: 10px; }
+  .sizes { display: flex; gap: 8px; }
+  .size {
+    width: 38px; height: 30px; border: 1px solid #0003; background: none; border-radius: 6px;
+    font: 600 12px/1 inherit; cursor: pointer; color: var(--ink); transition: .25s;
+  }
+  .size[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .buy {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 58px; border: 0; cursor: pointer;
+    background: var(--accent); color: #fff; font: 800 12px/1 inherit; letter-spacing: .14em; text-transform: uppercase;
+    transition: background .8s var(--ease);
+  }
+  .dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; display: flex; gap: 8px; justify-content: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: #0003; cursor: pointer; transition: .4s; }
+  .dot[aria-current="true"] { width: 22px; border-radius: 4px; background: var(--accent); }
+
+  @media (max-width: 720px) {
+    nav { display: none; } .cart { margin-left: auto; }
+    .stage { grid-template-columns: 1fr; grid-template-rows: 300px 1fr; height: auto; min-height: 0; }
+    .right { min-height: 340px; }
+    .right .slide { padding: 28px 24px 84px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .slide, .left, header { transition-duration: .01s; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <span class="logo" id="logo">DULCE &amp; CO.</span>
+    <nav><a href="#inicio">Inicio</a><a href="#pasteles">Pasteles</a><a href="#colecciones">Colecciones</a><a href="#nosotros">Nosotros</a></nav>
+    <button class="cart" id="cartTop">Agregar al carrito</button>
+  </header>
+
+  <main class="stage">
+    <section class="left" aria-label="Imagen del pastel">
+      <button class="ctrl prev" id="prev">&larr; Anterior</button>
+      <button class="ctrl next" id="next">Siguiente &rarr;</button>
+    </section>
+    <section class="right" aria-live="polite">
+      <button class="buy" id="buy">Agregar al carrito</button>
+      <div class="dots" id="dots"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+  /* Edita aquí nombres, precios y colores. */
+  const items = [
+    { name: "Pastel de Galleta y Crema", price: "$420", rating: "4.9 (212 reseñas)", bg: "#fbe3bd", accent: "#d9822b",
+      desc: "Esponjoso bizcocho con crema suave y trocitos de galleta dorada. Dulce, ligero y de sabor casero.",
+      img: "foto1.png" },
+
+    { name: "Pastel de Coco y Cereza", price: "$450", rating: "4.8 (176 reseñas)", bg: "#fde0e4", accent: "#d82a45",
+      desc: "Cubierto de coco rallado, con rosetones de crema batida y una cereza en cada porción.",
+      img: "foto2.png" },
+
+    { name: "Pastel de Pistache", price: "$480", rating: "5.0 (98 reseñas)", bg: "#eaf0c4", accent: "#7d9a1c",
+      desc: "Bizcocho natural con glaseado blanco y pistache troceado, atado con listón verde para regalar.",
+      img: "foto3.png" }
+  ];
+  const portions = [8, 12, 16, 20];
+
+  const $ = (s) => document.querySelector(s);
+  const left = $(".left"), right = $(".right"), dotsEl = $("#dots"), root = document.documentElement;
+  const n = items.length;
+  let cur = 0, locked = false;
+
+  const L = [], R = [], D = [];
+  items.forEach((it, i) => {
+    const a = document.createElement("div");
+    a.className = "slide";
+    const img = new Image(); img.src = it.img; img.alt = it.name; img.draggable = false;
+    a.appendChild(img); left.appendChild(a); L.push(a);
+
+    const b = document.createElement("div");
+    b.className = "slide";
+    b.innerHTML = `<div class="rating"><b>★★★★★</b> ${it.rating}</div>
+      <h1>${it.name}</h1><div class="price">${it.price} MXN</div>
+      <p class="desc">${it.desc}</p>
+      <div class="label">Porciones</div>
+      <div class="sizes">${portions.map((p, k) => `<button class="size" aria-pressed="${k === 1}">${p}</button>`).join("")}</div>`;
+    b.querySelectorAll(".size").forEach((s) => s.addEventListener("click", () =>
+      b.querySelectorAll(".size").forEach((o) => o.setAttribute("aria-pressed", o === s))));
+    right.insertBefore(b, right.firstChild); R.push(b);
+
+    const d = document.createElement("button");
+    d.className = "dot"; d.setAttribute("aria-label", "Ir a " + it.name);
+    d.addEventListener("click", () => go(i)); dotsEl.appendChild(d); D.push(d);
+  });
+
+  const rel = (i) => { let r = (i - cur + n) % n; return r === n - 1 ? -1 : r; };
+  const prevRel = new Array(n).fill(0);
+
+  function render(first) {
+    items.forEach((_, i) => {
+      const r = rel(i);
+      [L[i], R[i]].forEach((el) => {
+        const jump = !first && Math.abs(r - prevRel[i]) > 1;      /* el que cruza de un lado a otro se teletransporta */
+        if (jump) { el.classList.add("snap"); }
+        el.style.transform = `translateX(${r * 100}%)`;
+        el.style.visibility = r === 0 || !jump ? "visible" : "hidden";
+        if (jump) { void el.offsetWidth; el.classList.remove("snap"); el.style.visibility = "visible"; }
+      });
+      prevRel[i] = r;
+      D[i].setAttribute("aria-current", i === cur);
+    });
+    const it = items[cur];
+    root.style.setProperty("--bg", it.bg);
+    root.style.setProperty("--accent", it.accent);
+  }
+
+  function go(i) {
+    if (locked || i === cur) return;
+    /* si se salta más de un paso, se mueve en el sentido más corto */
+    const step = ((i - cur + n) % n) === 1 ? 1 : -1;
+    locked = true; cur = i; render(false);
+    setTimeout(() => (locked = false), 700);
+  }
+  const next = () => go((cur + 1) % n), prev = () => go((cur - 1 + n) % n);
+  $("#next").addEventListener("click", next);
+  $("#prev").addEventListener("click", prev);
+  document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
+
+  /* deslizar con el dedo */
+  let x0 = null;
+  $(".stage").addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  $(".stage").addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) dx < 0 ? next() : prev();
+  });
+
+  render(true);
+</script>
+</body>
+</html>
