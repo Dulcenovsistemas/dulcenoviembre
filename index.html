@@ -128,46 +128,12 @@ h1{margin:0;font-family:"Kaushan Script","Segoe Script","Brush Script MT",cursiv
   function ring(n,r,fn){var o='';for(var i=0;i<n;i++){var a=i/n*6.2832;o+=fn(f(100+Math.cos(a)*r),f(100+Math.sin(a)*r),a,i)}return o}
   function sl(x,y,r,c1,c2){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c1+'"/><circle cx="'+x+'" cy="'+y+'" r="'+f(r*.62)+'" fill="'+c2+'"/><circle cx="'+x+'" cy="'+y+'" r="'+f(r*.26)+'" fill="#ffd8da"/>'}
 
-  function selva(){
-    var o='<circle cx="100" cy="100" r="97" fill="url(#gChoc)"/>',c=['#5a3320','#3b1f12','#6e4429','#25120a','#7a4d2f'];
-    for(var i=0;i<460;i++){var p=pt(0,92);o+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+f(1+rnd()*2)+'" height="'+f(4+rnd()*6)+'" rx=".6" fill="'+c[i%5]+'" transform="rotate('+f(rnd()*180)+' '+p[0]+' '+p[1]+')"/>'}
-    o+=ring(12,70,function(x,y){return '<circle cx="'+x+'" cy="'+f(y+2.5)+'" r="15.5" fill="rgba(0,0,0,.3)"/><circle cx="'+x+'" cy="'+y+'" r="14.5" fill="url(#gCream)"/><circle cx="'+x+'" cy="'+f(y-1)+'" r="7.5" fill="url(#gCherry)"/><circle cx="'+f(x-2.4)+'" cy="'+f(y-3.6)+'" r="1.9" fill="#fff" opacity=".75"/>'});
-    return o}
-
-  function cheese(){
-    var o='<circle cx="100" cy="100" r="97" fill="#9c6a3c"/>',c=['#7a4b25','#b78552','#5a3419','#c79563'];
-    for(var i=0;i<260;i++){var p=pt(86,97);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+f(.8+rnd()*1.6)+'" fill="'+c[i%4]+'"/>'}
-    o+='<circle cx="100" cy="100" r="88" fill="#fff4d6"/><circle cx="100" cy="100" r="84" fill="url(#gPass)"/>';
-    for(i=0;i<240;i++){p=pt(0,80);o+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="1.5" ry="2.3" fill="#33200f" transform="rotate('+f(rnd()*180)+' '+p[0]+' '+p[1]+')"/>'}
-    for(i=0;i<14;i++){p=pt(0,76);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+f(3+rnd()*5)+'" fill="#ffe36b" opacity=".35"/>'}
-    return o+'<ellipse cx="72" cy="62" rx="40" ry="22" fill="#fff" opacity=".14" transform="rotate(-35 72 62)"/>'}
-
-  function mil(){
-    var o='<circle cx="100" cy="100" r="97" fill="#e2b06a"/>',k=['#b97a35','#f3cc8a','#c98a40'];
-    for(var j=0;j<3;j++)o+='<circle cx="100" cy="100" r="'+(95-j*3.4)+'" fill="none" stroke="'+k[j]+'" stroke-width="1.6" stroke-dasharray="'+(3+j)+' 2 '+(6-j)+' 2"/>';
-    o+='<circle cx="100" cy="100" r="84" fill="url(#gCream)"/>';
-    for(j=0;j<140;j++){var p=pt(0,82);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r=".8" fill="#fff"/>'}
-    o+=ring(14,64,function(x,y){return sl(x,y,10,'#e8404f','#ff8f98')});
-    o+=ring(8,36,function(x,y){return sl(x,y,8.5,'#e8404f','#ff8f98')});
-    return o+sl(100,100,9,'#e8404f','#ff8f98')}
-
-  function tira(){
-    var o='<circle cx="100" cy="100" r="97" fill="#ead3a8"/><circle cx="100" cy="100" r="93" fill="none" stroke="#c9a56c" stroke-width="2" stroke-dasharray="2 3"/><circle cx="100" cy="100" r="88" fill="url(#gCocoa)"/>',c=['#6b3a1d','#a06a40','#41200f','#b98258'];
-    for(var i=0;i<620;i++){var p=pt(0,87);o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+f(.6+rnd()*1.5)+'" fill="'+c[i%4]+'" opacity=".8"/>'}
-    for(i=0;i<9;i++){p=pt(10,78);o+='<path d="M'+p[0]+' '+p[1]+'q'+f(rnd()*16-8)+' '+f(rnd()*16-8)+' '+f(rnd()*20-10)+' '+f(rnd()*10)+'" stroke="#e8cfa2" stroke-width="1.2" fill="none" opacity=".5" stroke-linecap="round"/>'}
-    return o}
-
-  function tres(){
-    var o='<circle cx="100" cy="100" r="97" fill="#f6edd6"/><circle cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="3"/>',pal=['#e63946','#f26a2b','#f9a11b','#f9de3b','#a9d03e','#6fb53a'];
-    o+=ring(36,72,function(x,y,a,i){var d=f(a*57.296-90);return '<g transform="translate('+x+' '+y+') rotate('+d+')"><ellipse rx="11" ry="21" fill="'+pal[Math.floor(i/36*6)]+'"/><ellipse rx="5" ry="15" fill="#fff" opacity=".3"/></g>'});
-    o+='<circle cx="100" cy="100" r="52" fill="url(#gCream)"/>';
-    for(var j=0;j<4;j++)o+='<circle cx="100" cy="100" r="'+(14+j*10)+'" fill="none" stroke="#e8dcc6" stroke-width="2" stroke-dasharray="'+(18+j*6)+' 8"/>';
-    return o}
+  
 
   function u(id,x,y,w,rot){return '<use href="#'+id+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" transform="rotate('+(rot||0)+' '+(x+w/2)+' '+(y+w/2)+')"/>'}
   function dc(x){return '<svg viewBox="0 0 160 160" aria-hidden="true">'+x+'</svg>'}
   var IMG={a:'img/chocolate.png',b:'img/cheesecake.png',c:'img/img3.png'};
-  var IMG={a:'img/chocolate.png',b:'img/tresleches.png',c:'img/vainilla.png',d:'img/cheesecake.png',e:'img/mostachon.png',}
+  var IMG={a:'img/chocolate.png',b:'img/tresleches.png',c:'img/vainilla.png',d:'img/cheesecake.png',e:'img/mostachon.png',f:'img/flantresleches2.png',g:'img/helado.png',h:'img/individual.png'}
   function ph(k){return '<image href="'+IMG[k]+'" x="3" y="3" width="194" height="194" preserveAspectRatio="xMidYMid meet"/>'}
   var DATA=[
     {n:'Chocolate',d:'Bizcocho de chocolate suave y cerezas en una combinación clásica e irresistible.',cake:function(){return ph('a')},
@@ -183,6 +149,15 @@ h1{margin:0;font-family:"Kaushan Script","Segoe Script","Brush Script MT",cursiv
      t:{bg:'#1b120c',ink:'#f1dfc9',title:'#f6e6cf',line:'rgba(255,235,210,.5)',dot:'#ffffff'},
      L:dc(u('bean',4,10,70,-20)+u('bean',60,50,64,40)+u('bean',10,84,56,110)),R:dc(u('bean',50,6,72,30)+u('bean',0,50,66,-30)+u('bean',64,88,56,80))},
     {n:'Mostachon',d:'Bizcocho esponjoso bañado en tres leches, con crema ligera y frutas frescas.',cake:function(){return ph('e')},
+     t:{bg:'#fdf8e4',ink:'#6e5a3a',title:'#7d6232',line:'rgba(110,90,58,.45)',dot:'#80623a'},
+     L:dc(u('splashCrown',0,0,104,-8)+u('kiwi',64,66,82,10)),R:dc(u('kiwi',44,2,100,0)+u('splashSwirl',0,40,120,0))},
+    {n:'Flan tres leches',d:'Bizcocho esponjoso bañado en tres leches, con crema ligera y frutas frescas.',cake:function(){return ph('f')},
+     t:{bg:'#fdf8e4',ink:'#6e5a3a',title:'#7d6232',line:'rgba(110,90,58,.45)',dot:'#80623a'},
+     L:dc(u('splashCrown',0,0,104,-8)+u('kiwi',64,66,82,10)),R:dc(u('kiwi',44,2,100,0)+u('splashSwirl',0,40,120,0))},
+    {n:'Helado',d:'Bizcocho esponjoso bañado en tres leches, con crema ligera y frutas frescas.',cake:function(){return ph('g')},
+     t:{bg:'#fdf8e4',ink:'#6e5a3a',title:'#7d6232',line:'rgba(110,90,58,.45)',dot:'#80623a'},
+     L:dc(u('splashCrown',0,0,104,-8)+u('kiwi',64,66,82,10)),R:dc(u('kiwi',44,2,100,0)+u('splashSwirl',0,40,120,0))},
+    {n:'Individual',d:'Bizcocho esponjoso bañado en tres leches, con crema ligera y frutas frescas.',cake:function(){return ph('h')},
      t:{bg:'#fdf8e4',ink:'#6e5a3a',title:'#7d6232',line:'rgba(110,90,58,.45)',dot:'#80623a'},
      L:dc(u('splashCrown',0,0,104,-8)+u('kiwi',64,66,82,10)),R:dc(u('kiwi',44,2,100,0)+u('splashSwirl',0,40,120,0))}
   ];
@@ -200,8 +175,15 @@ h1{margin:0;font-family:"Kaushan Script","Segoe Script","Brush Script MT",cursiv
     b.addEventListener('click',function(){go(i)});stage.appendChild(b);lbls.push(b);
   });
 
-  function step(){return matchMedia('(max-aspect-ratio:1/1)').matches?27.5:35}
-  function ang(i){return -90-2*step()+i*step()}
+  function step(){
+    var maxArc = matchMedia('(max-aspect-ratio:1/1)').matches ? 110 : 140;
+
+      return N > 1 ? maxArc / (N - 1) : 0;
+  }
+
+  function ang(i){
+      return -90 - ((N - 1) * step()) / 2 + i * step();
+  }
 
   function layout(){
     var W=stage.clientWidth,r=W/2+Math.max(14,W*.016);
