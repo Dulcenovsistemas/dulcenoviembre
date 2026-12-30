@@ -247,7 +247,7 @@ h1{
     border-radius: 50%;
 
     background: rgba(18,13,12,.65);
-    color: var(--ink);
+    color: white;
 
     opacity: 0;
     pointer-events: none;
@@ -376,18 +376,20 @@ h1{
 }
 
 /* LOGO DULCE NOVIEMBRE */
-
 .intro-logo {
-    width: clamp(180px, 18vw, 260px);
+    width: clamp(230px, 24vw, 350px);
     height: auto;
     object-fit: contain;
 
-    margin-bottom: 15px;
+    margin-bottom: 5px;
 }
 
 .intro-brand .intro-logo {
-    width: clamp(190px, 19vw, 270px);
+    width: clamp(230px, 25vw, 380px);
     height: auto;
+    max-width: none;
+    object-fit: contain;
+
     margin-bottom: 2px;
 }
 
@@ -500,3 +502,6 @@ h1{
     isolation: isolate;
 }
 
+.intro-product img {
+    width: 150px;
+}
